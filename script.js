@@ -46,11 +46,15 @@ dropdownButtons.forEach((button) => {
       if (openList !== dropdownList) {
         openList.classList.remove("show");
         const otherBtn = openList.parentElement?.querySelector(".nav-link");
-        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+        if (otherBtn) {
+          otherBtn.classList.remove("link-open");
+          otherBtn.setAttribute("aria-expanded", "false");
+        }
       }
     });
 
     dropdownList.classList.toggle("show", willShow);
+    button.classList.toggle("link-open", willShow);
     button.setAttribute("aria-expanded", String(willShow));
   });
 });
@@ -59,6 +63,9 @@ document.addEventListener("click", () => {
   document.querySelectorAll(".dropdown-list.show").forEach((openList) => {
     openList.classList.remove("show");
     const btn = openList.parentElement?.querySelector(".nav-link");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (btn) {
+      btn.classList.remove("link-open");
+      btn.setAttribute("aria-expanded", "false");
+    }
   });
 });
