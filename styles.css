@@ -37,17 +37,18 @@ a:hover {
 
 /* Mobile Overlay & Drawer */
 .overlay {
+  display: none;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: calc(100% - min(65%, 300px));
+  height: 100vh;
   background-color: rgba(0, 0, 0, 0.75);
-  opacity: 0;
-  visibility: hidden;
-  z-index: 10;
+  z-index: 25;
 }
 
 .overlay.active {
-  opacity: 1;
-  visibility: visible;
+  display: block;
 }
 
 header {
@@ -74,6 +75,7 @@ header {
 }
 
 nav {
+  display: none;
   position: fixed;
   top: 0;
   right: 0;
@@ -82,19 +84,13 @@ nav {
   height: 100vh;
   background-color: var(--almost-white);
   padding: 1.25rem 1.5rem;
-  display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(100%);
   z-index: 30;
 }
 
 nav.open {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
+  display: flex;
 }
 
 .close-menu {
@@ -123,7 +119,8 @@ nav.open {
 }
 
 .nav-link:hover,
-.nav-link-plain:hover {
+.nav-link-plain:hover,
+.nav-link.link-open {
   color: var(--almost-black);
 }
 
@@ -268,8 +265,9 @@ main picture img {
 @media (min-width: 768px) {
   .open-menu,
   .close-menu,
-  .overlay {
-    display: none;
+  .overlay,
+  .overlay.active {
+    display: none !important;
   }
 
   header {
@@ -279,6 +277,7 @@ main picture img {
   }
 
   nav {
+    display: flex;
     position: static;
     width: auto;
     max-width: none;
@@ -289,10 +288,6 @@ main picture img {
     align-items: center;
     justify-content: space-between;
     flex: 1;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: none;
   }
 
   .nav-list {
