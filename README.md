@@ -2,6 +2,18 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Deploying to Vercel
+
+The project includes `vercel.json` with the Vite build and output settings.
+Import the repository in Vercel; no environment variables are required.
+
+To build locally:
+
+```bash
+npm install
+npm run build
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
