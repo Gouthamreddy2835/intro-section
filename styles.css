@@ -38,6 +38,7 @@ a:hover {
 /* Mobile Overlay & Drawer */
 .overlay {
   display: none;
+  opacity: 0;
   position: fixed;
   top: 0;
   left: 0;
@@ -49,6 +50,7 @@ a:hover {
 
 .overlay.active {
   display: block;
+  opacity: 1;
 }
 
 header {
