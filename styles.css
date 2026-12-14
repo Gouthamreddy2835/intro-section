@@ -1,0 +1,377 @@
+:root {
+  --almost-white: hsl(0, 0%, 98%);
+  --medium-gray: hsl(0, 0%, 41%);
+  --almost-black: hsl(0, 0%, 8%);
+  --font-family: "Epilogue", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--almost-white);
+  color: var(--almost-black);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+a:hover {
+  opacity: 0.85;
+}
+
+/* Mobile Overlay & Drawer */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 10;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  z-index: 20;
+}
+
+.logo {
+  display: block;
+  height: auto;
+}
+
+.open-menu,
+.close-menu {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 65%;
+  max-width: 300px;
+  height: 100vh;
+  background-color: var(--almost-white);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 30;
+}
+
+nav.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.close-menu {
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.nav-link,
+.nav-link-plain {
+  background: transparent;
+  border: none;
+  color: var(--medium-gray);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link-plain:hover {
+  color: var(--almost-black);
+}
+
+.dropdown-list {
+  display: none;
+  list-style: none;
+  padding: 0.85rem 0 0.25rem 1.25rem;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dropdown-list.show {
+  display: flex;
+}
+
+.dropdown-link a {
+  color: var(--medium-gray);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.dropdown-link a:hover {
+  color: var(--almost-black);
+}
+
+.registration {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.registration button {
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 14px;
+}
+
+.login-btn {
+  background: transparent;
+  border: none;
+  color: var(--medium-gray);
+}
+
+.login-btn:hover {
+  color: var(--almost-black);
+}
+
+.register-btn {
+  background: transparent;
+  border: 1.5px solid var(--medium-gray);
+  color: var(--medium-gray);
+}
+
+.register-btn:hover {
+  border-color: var(--almost-black);
+  color: var(--almost-black);
+}
+
+/* Main Content */
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+main picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.text-content {
+  text-align: center;
+  padding: 2.5rem 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.text-content h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-content p {
+  color: var(--medium-gray);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+.cta-btn {
+  display: inline-block;
+  background-color: var(--almost-black);
+  color: var(--almost-white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 14px;
+  border: 1px solid var(--almost-black);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cta-btn:hover {
+  background-color: var(--almost-white);
+  color: var(--almost-black);
+}
+
+.clients {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.clients img {
+  height: 16px;
+  width: auto;
+}
+
+.attribution {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--medium-gray);
+  padding: 1.25rem;
+}
+
+.attribution a {
+  color: var(--almost-black);
+  font-weight: 700;
+}
+
+/* Desktop Layout */
+@media (min-width: 768px) {
+  .open-menu,
+  .close-menu,
+  .overlay {
+    display: none;
+  }
+
+  header {
+    justify-content: flex-start;
+    gap: 3.5rem;
+    padding: 1.75rem 2.5rem;
+  }
+
+  nav {
+    position: static;
+    width: auto;
+    max-width: none;
+    height: auto;
+    background: transparent;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .dropdown-list {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 0;
+    min-width: 165px;
+    padding: 1.25rem 1.5rem;
+    background-color: var(--almost-white);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    z-index: 40;
+  }
+
+  .dropdown-list.align-right {
+    left: auto;
+    right: 0;
+  }
+
+  .registration {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+
+  main {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1140px;
+    width: 100%;
+    margin: 1.5rem auto 0;
+    padding: 0 2rem;
+    gap: 4rem;
+  }
+
+  main picture {
+    flex: 0 0 44%;
+    max-width: 480px;
+  }
+
+  .text-content {
+    flex: 1;
+    text-align: left;
+    align-items: flex-start;
+    padding: 2rem 0 0;
+    gap: 2rem;
+  }
+
+  .text-content h1 {
+    font-size: 4.5rem;
+    line-height: 1.02;
+  }
+
+  .text-content p {
+    font-size: 1.125rem;
+    max-width: 42ch;
+  }
+
+  .clients {
+    margin-top: 2.5rem;
+    flex-wrap: nowrap;
+    gap: 1.75rem;
+  }
+
+  .clients img {
+    height: 20px;
+  }
+}

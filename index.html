@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap — Make remote work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <header>
+    <a href="#" class="logo-link">
+      <img src="./src/assets/logo.svg" alt="snap's logo" class="logo" />
+    </a>
+
+    <button
+      type="button"
+      class="open-menu"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      <img src="./src/assets/icon-menu.svg" alt="menu icon" />
+    </button>
+
+    <nav aria-label="Primary navigation">
+      <button
+        type="button"
+        class="close-menu"
+        aria-label="Close navigation menu"
+      >
+        <img src="./src/assets/icon-close-menu.svg" alt="close menu icon" />
+      </button>
+
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-link" aria-expanded="false">
+            Features
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <ul class="dropdown-list">
+            <li class="dropdown-link">
+              <a href="#todo" aria-label="todo-list">Todo List</a>
+            </li>
+            <li class="dropdown-link">
+              <a href="#calendar" aria-label="calendar">Calendar</a>
+            </li>
+            <li class="dropdown-link">
+              <a href="#reminders" aria-label="reminders">Reminders</a>
+            </li>
+            <li class="dropdown-link">
+              <a href="#planning" aria-label="planning">Planning</a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link" aria-expanded="false">
+            Company
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <ul class="dropdown-list">
+            <li class="dropdown-link">
+              <a href="#history" aria-label="history">History</a>
+            </li>
+            <li class="dropdown-link">
+              <a href="#our-team" aria-label="our-team">Our Team</a>
+            </li>
+            <li class="dropdown-link">
+              <a href="#blog" aria-label="blog">Blog</a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#careers" class="nav-link-plain">Careers</a>
+        </li>
+
+        <li class="nav-item">
+          <a href="#about" class="nav-link-plain">About</a>
+        </li>
+      </ul>
+
+      <div class="registration">
+        <button type="button" class="login-btn">Login</button>
+        <button type="button" class="register-btn">Register</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        srcset="./assets/images/image-hero-desktop.png"
+      />
+      <img
+        src="./src/assets/image-hero-mobile.png"
+        alt="Person working on a laptop with remote collaboration illustration"
+      />
+    </picture>
+
+    <section class="text-content">
+      <h1>Make remote work</h1>
+      <p>
+        Get your team in sync, no matter your location. Streamline processes,
+        create team rituals, and watch productivity soar.
+      </p>
+      <a href="#learn-more" class="cta-btn">Learn more</a>
+
+      <div class="clients">
+        <img src="./src/assets/client-databiz.svg" alt="Databiz" />
+        <img src="./src/assets/client-audiophile.svg" alt="Audiophile" />
+        <img src="./src/assets/client-meet.svg" alt="Meet" />
+        <img src="./src/assets/client-maker.svg" alt="Maker" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="attribution">
+    Challenge by
+    <a href="https://crio.do" target="_blank" rel="noopener noreferrer"
+      >Crio.Do</a
+    >. Coded by Snap Team.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
